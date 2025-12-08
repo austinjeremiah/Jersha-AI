@@ -1,0 +1,7 @@
+{
+  "buildCommand": "pnpm --filter jersha-ai build",
+  "installCommand": "pnpm install",
+  "outputDirectory": "apps/jersha-ai/.next",
+  "framework": "nextjs",
+  "regions": ["iad1"]
+}
