@@ -1,0 +1,16 @@
+node_modules
+.next
+.turbo
+pnpm-debug.log
+npm-debug.log
+yarn-error.log
+package-lock.json
+*.tsbuildinfo
+*.log
+.env
+.env.local
+.env.*.local
+apps/jersha-ai/.env
+apps/jersha-ai/.turbo
+apps/jersha-ai/.next
+apps/jersha-ai/node_modules
