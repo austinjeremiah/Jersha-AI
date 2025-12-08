@@ -2,22 +2,13 @@
 	"name": "adk-ts",
 	"private": true,
 	"scripts": {
-		"build": "turbo build --concurrency 50",
-		"build:docs": "turbo build --filter=docs",
-		"start:docs": "turbo start --filter=docs",
-		"dev": "turbo dev --concurrency 50",
-		"clean": "turbo clean && rm -rf node_modules",
-		"clean-modules": "echo '🧹 Cleaning all node_modules directories...' && find . -name 'node_modules' -type d -exec rm -rf {} + && echo '✨ All node_modules directories have been removed!'",
-		"clean-dist": "echo '🧹 Cleaning all dist directories...' && find . -name 'dist' -type d -exec rm -rf {} + && echo '✨ All dist directories have been removed!'",
-		"clean-locks": "echo '🧹 Cleaning all lock files...' && find . -type f \\( -name 'pnpm-lock.yaml' -o -name 'package-lock.json' -o -name 'yarn.lock' \\) -exec rm -f {} + && echo '✨ All lock files have been removed!'",
+		"build": "pnpm --filter jersha-ai build",
+		"dev": "pnpm --filter jersha-ai dev",
+		"start": "pnpm --filter jersha-ai start",
+		"clean": "rm -rf node_modules pnpm-lock.yaml",
 		"format": "biome format . --write",
 		"lint": "lint-staged --allow-empty",
-		"changeset": "changeset",
-		"version-packages": "changeset version && tsx ./scripts/sync-versions.ts",
-		"publish-packages": "turbo run build lint --filter=!@iqai/adk-docs --filter=!@iqai/adk-web --filter=!@iqai/adk-examples && changeset version && changeset publish",
-		"prepare": "husky",
-		"test": "turbo run test --filter=@iqai/adk --concurrency 50",
-		"sync-versions": "tsx ./scripts/sync-versions.ts"
+		"prepare": "husky"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.0.6",
