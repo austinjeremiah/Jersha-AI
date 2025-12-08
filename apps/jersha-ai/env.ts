@@ -15,7 +15,7 @@ export const envSchema = z.object({
 	ADK_DEBUG: z.coerce.boolean().default(false),
 	GROQ_API_KEY: z.string().min(1, "GROQ_API_KEY cannot be empty"),
 	LLM_MODEL: z.string().default("llama-3.1-8b-instant"),
-	VERCEL_TOKEN: z.string().optional(),
+	DEPLOYER_TOKEN: z.string().optional(),
 	GITHUB_TOKEN: z.string().optional(),
 });
 

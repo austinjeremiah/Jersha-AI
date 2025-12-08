@@ -24,13 +24,13 @@ async function deployToVercel(
 	};
 }> {
 	try {
-		const vercelToken = process.env.VERCEL_TOKEN;
+		const deployerToken = process.env.DEPLOYER_TOKEN;
 		const vercelTeamId = process.env.VERCEL_TEAM_ID; // optional
-		if (!vercelToken) {
+		if (!deployerToken) {
 			return {
 				success: false,
-				error: "Missing VERCEL_TOKEN",
-				message: "Set VERCEL_TOKEN (and optionally VERCEL_TEAM_ID) to enable real Vercel deployments.",
+				error: "Missing DEPLOYER_TOKEN",
+				message: "Set DEPLOYER_TOKEN (and optionally VERCEL_TEAM_ID) to enable real Vercel deployments.",
 			};
 		}
 
@@ -105,7 +105,7 @@ async function deployToVercel(
 		const vercelResponse = await fetch(`https://api.vercel.com/v13/deployments${teamSuffix}`, {
 			method: "POST",
 			headers: {
-				Authorization: `Bearer ${vercelToken}`,
+				Authorization: `Bearer ${deployerToken}`,
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify(deploymentPayload),
@@ -159,9 +159,9 @@ async function getDeploymentStatus(deploymentId: string): Promise<{
 	progress?: number;
 }> {
 	try {
-		const vercelToken = process.env.VERCEL_TOKEN;
+		const deployerToken = process.env.DEPLOYER_TOKEN;
 		const vercelTeamId = process.env.VERCEL_TEAM_ID; // optional
-		if (!vercelToken) {
+		if (!deployerToken) {
 			return { status: "unknown" };
 		}
 
@@ -170,7 +170,7 @@ async function getDeploymentStatus(deploymentId: string): Promise<{
 			`https://api.vercel.com/v13/deployments/${deploymentId}${teamSuffix}`,
 			{
 				headers: {
-					Authorization: `Bearer ${vercelToken}`,
+					Authorization: `Bearer ${deployerToken}`,
 				},
 			},
 		);

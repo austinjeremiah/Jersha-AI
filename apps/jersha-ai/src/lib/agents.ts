@@ -22,13 +22,13 @@ export async function deployToVercel(files: Record<string, string>, projectName:
 	message: string;
 }> {
 	try {
-		// Validate Vercel token
-		const vercelToken = process.env.VERCEL_TOKEN;
-		if (!vercelToken) {
+		// Validate deployment token (Vercel)
+		const deployerToken = process.env.DEPLOYER_TOKEN;
+		if (!deployerToken) {
 			return {
 				success: false,
-				error: "VERCEL_TOKEN not configured",
-				message: "Please set VERCEL_TOKEN environment variable to deploy to Vercel",
+				error: "DEPLOYER_TOKEN not configured",
+				message: "Please set DEPLOYER_TOKEN environment variable to deploy to Vercel",
 			};
 		}
 
@@ -113,7 +113,7 @@ This site is deployed on Vercel: [https://${projectName.toLowerCase().replace(/\
 		const vercelResponse = await fetch("https://api.vercel.com/v13/deployments", {
 			method: "POST",
 			headers: {
-				Authorization: `Bearer ${vercelToken}`,
+				Authorization: `Bearer ${deployerToken}`,
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify(deploymentPayload),
@@ -157,8 +157,8 @@ export async function getDeploymentStatus(deploymentId: string): Promise<{
 	progress?: number;
 }> {
 	try {
-		const vercelToken = process.env.VERCEL_TOKEN;
-		if (!vercelToken) {
+		const deployerToken = process.env.DEPLOYER_TOKEN;
+		if (!deployerToken) {
 			return { status: "unknown" };
 		}
 
@@ -166,7 +166,7 @@ export async function getDeploymentStatus(deploymentId: string): Promise<{
 			`https://api.vercel.com/v13/deployments/${deploymentId}`,
 			{
 				headers: {
-					Authorization: `Bearer ${vercelToken}`,
+					Authorization: `Bearer ${deployerToken}`,
 				},
 			},
 		);
